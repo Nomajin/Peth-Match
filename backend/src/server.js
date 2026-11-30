@@ -36,6 +36,27 @@ app.get("/health", async (req, res) => {
   }
 });
 
+app.get("/api/animales", async (req, res) => {
+  try {
+    const resultado = await pool.query(
+      "SELECT * FROM animales ORDER BY id"
+    );
+
+    res.json({
+      estado: "correcto",
+      animales: resultado.rows
+    });
+
+  } catch (error) {
+    console.error("Error al consultar animales:", error.message);
+
+    res.status(500).json({
+      estado: "error",
+      mensaje: "No se pudieron consultar los animales"
+    });
+  }
+});
+
 app.listen(port, "0.0.0.0", () => {
   console.log(`PetMatch API escuchando en el puerto ${port}`);
 });
