@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet-Mach</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0A2342;
+        }
+
+        #animales {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .animal {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Pet-Mach</h1>
+    <h2 style="text-align:center;">Animales disponibles</h2>
+
+    <div id="animales">Cargando animales...</div>
+
+    <script>
+        async function cargarAnimales() {
+            const contenedor = document.getElementById("animales");
+
+            try {
+                const respuesta = await fetch("/api/animales");
+                const datos = await respuesta.json();
+
+                contenedor.innerHTML = "";
+
+                datos.animales.forEach(animal => {
+                    contenedor.innerHTML += `
+                        <div class="animal">
+                            <h3>${animal.nombre}</h3>
+                            <p>Especie: ${animal.especie}</p>
+                        </div>
+                    `;
+                });
+
+            } catch (error) {
+                contenedor.textContent = "Error al cargar los animales.";
+                console.error(error);
+            }
+        }
+
+        cargarAnimales();
+    </script>
+
+</body>
+</html>
