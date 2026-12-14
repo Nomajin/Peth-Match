@@ -104,3 +104,22 @@ Los datos de prueba almacenados en PostgreSQL son:
 La Prueba de Concepto ha permitido comprobar que los servicios del sistema Pet-Mach funcionan correctamente y se comunican entre sí.
 
 El frontend muestra los animales disponibles, el backend obtiene la información mediante consultas a PostgreSQL y Docker Compose permite ejecutar toda la arquitectura de forma coordinada.
+
+## 8. Evidencias de funcionamiento
+
+### 8.1. Estado de los contenedores Docker
+
+![Contenedores Docker](capturas/docker-compose-ps.png)
+
+### 8.2. Frontend de Pet-Mach
+
+![Página web](capturas/frontend.png)
+
+### 8.3. Consulta de PostgreSQL
+
+![Consulta SQL](capturas/postgresql.png)
+
+### 8.4. Respuesta de la API
+
+![Respuesta API](capturas/api.png)
+
